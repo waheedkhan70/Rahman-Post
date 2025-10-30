@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Post</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body id="edit-page">
+    <div class="post">
+      <div class="post-card edit-container">
+        <h2 class="header edit-title">Edit Your Post</h2>
+  
+        <div class="post-info">
+          <p class="post-id">Post ID: <span><%= post.id %></span></p>
+          <p class="post-user">Current Username: <span><%= post.username %></span></p>
+        </div>
+  
+        <form id="edit-form" class="edit-form" action="/posts/<%= post.id %>?_method=PATCH" method="POST">
+          
+          <!-- Username input field -->
+          <!-- <div class="form-group">
+            <input 
+              id="edit-username" 
+              class="input-field" 
+              type="text" 
+              name="username" 
+              value="<%= post.username %>" 
+              placeholder="Enter Username"
+              required
+            />
+          </div> -->
+  
+          <!-- Post content textarea -->
+          <div class="form-group">
+            <textarea 
+              id="edit-content" 
+              class="post-content edit-textarea input-textarea" 
+              name="content"
+              placeholder="Edit your post content here..."
+              required
+            ><%= post.content %></textarea>
+          </div>
+  
+          <div class="form-actions">
+            <button id="update-btn" class="btn btn-pink update-btn" type="submit">Update</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+  
+</html>

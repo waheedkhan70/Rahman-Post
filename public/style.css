@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@400;600&display=swap');
+
+:root {
+  --bg-gradient: linear-gradient(135deg, #0d0d0d, #1a1a1a, #000);
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(0, 255, 255, 0.5);
+  --neon-blue: #00eaff;
+  --neon-pink: #ff00cc;
+  --text-color: #e5e5e5;
+  --accent: #00ffc8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-color);
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  padding: 3rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  backdrop-filter: blur(8px);
+  overflow-x: hidden;
+}
+
+h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3rem;
+  text-transform: uppercase;
+  color: var(--neon-blue);
+  text-shadow: 0 0 15px var(--neon-blue);
+  letter-spacing: 3px;
+  margin-bottom: 3rem;
+  animation: glowPulse 2s infinite alternate;
+}
+
+@keyframes glowPulse {
+  from { text-shadow: 0 0 10px var(--neon-blue); }
+  to { text-shadow: 0 0 25px var(--neon-pink); }
+}
+
+/* ====== Post Cards ====== */
+.post {
+  background: var(--card-bg);
+  border: 1px solid var(--border-glow);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 1.5rem;
+  width: min(90%, 600px);
+  margin-bottom: 2rem;
+  backdrop-filter: blur(15px);
+  position: relative;
+  overflow: hidden;
+}
+
+.post::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg, var(--neon-blue), var(--neon-pink), var(--accent), var(--neon-blue));
+  animation: rotate 5s linear infinite;
+  opacity: 0.1;
+  z-index: 0;
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.post h3 {
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--accent);
+  z-index: 1;
+  position: relative;
+}
+
+.post h4 {
+  font-weight: 400;
+  font-size: 1rem;
+  color: #cfcfcf;
+  margin: 0.5rem 0 1.5rem;
+  z-index: 1;
+  position: relative;
+}
+
+/* ====== Buttons ====== */
+button {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  transition: 0.5s;
+  z-index: -1;
+}
+
+button:hover::before {
+  left: 100%;
+}
+
+button:hover {
+  color: #000;
+  background: var(--accent);
+  box-shadow: 0 0 15px var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ====== Links & Forms ====== */
+a {
+  text-decoration: none;
+}
+
+form {
+  display: inline;
+}
+
+/* ====== Create New Post Button ====== */
+a[href*="new"] button {
+  margin-top: 3rem;
+  font-size: 1.1rem;
+  padding: 0.8rem 1.5rem;
+  border-color: var(--neon-pink);
+  color: var(--neon-pink);
+}
+
+a[href*="new"] button:hover {
+  background: var(--neon-pink);
+  color: #000;
+  box-shadow: 0 0 20px var(--neon-pink);
+}
+
+/* ====== Subtle Floating Animation ====== */
+.post {
+  animation: floatCard 5s ease-in-out infinite alternate;
+}
+
+@keyframes floatCard {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-8px); }
+}
+
+/* ====== Scrollbar ====== */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.1);
+}
+
+
+
+/* ===== Input Fields & Textareas ===== */
+.input-field,
+.input-textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border-glow);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-color);
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  outline: none;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.05);
+  transition: 0.3s ease;
+}
+
+.input-field::placeholder,
+.input-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.input-field:focus,
+.input-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 15px var(--accent);
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.01);
+}
+
+/* ===== Form Group Layout ===== */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+/* ===== Adjust Edit Container Layout ===== */
+.edit-container {
+  width: min(90%, 600px);
+  margin: auto;
+  padding: 2rem;
+}

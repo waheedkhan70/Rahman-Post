@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Post</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body id="create-page">
+    
+      <div class="post-card create-container">
+        <h1 class="header create-title">Create a New Post</h1>
+    <div class="post">
+        <form id="create-form" class="create-form" method="POST" action="/posts">
+          <div class="form-group">
+            <label for="username" class="input-label">Username</label>
+            <input 
+              id="username"
+              class="input-field"
+              type="text"
+              name="username"
+              placeholder="Enter Username"
+              required
+            />
+          </div>
+  
+          <div class="form-group">
+            <label for="content" class="input-label">Post Content</label>
+            <textarea
+              id="content"
+              class="post-content input-textarea"
+              name="content"
+              placeholder="Write your post"
+              cols="30"
+              rows="10"
+              required
+            ></textarea>
+          </div>
+  
+          <div class="form-actions">
+            <button id="submit-btn" class="btn btn-pink submit-btn" type="submit">
+              Submit
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+  
+  
+</html>
