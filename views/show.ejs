@@ -20,6 +20,25 @@
         <h3 class="post-user">@ <%= post.username %></h3>
         <h4 class="post-content"><%= post.content %></h4>
       </div>
+
+      <div class="form-actions">
+        <a href="/posts">
+        <button id="submit-btn" class="btn btn-pink submit-btn" type="submit">
+          Home
+        </button>
+      </a>
+      </div>
+     
+      &nbsp;&nbsp;&nbsp;
+      
+      <div class="form-actions">
+        <a href="/posts/<%= post.id %>/edit">
+        <button id="submit-btn" class="btn btn-pink submit-btn" type="submit">
+          Edit
+        </button>
+      </a>
+      </div>
+
     </div>
 </div>
   </body>
